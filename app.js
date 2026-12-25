@@ -394,6 +394,11 @@ document.addEventListener('DOMContentLoaded', () => {
     refreshBtn.addEventListener('click', () => loadData(true));
   }
 
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => loadData(true));
+  }
+
   // 下拉刷新逻辑（移动端）
   let startY = 0;
   document.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
@@ -404,8 +409,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 });
-
-
 
 function updateStickyRails() {
   const rails = document.querySelectorAll('.left-rail, .right-rail');
