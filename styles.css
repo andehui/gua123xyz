@@ -269,3 +269,81 @@ a:hover {
     padding: 1rem;
   }
 }
+
+
+/* ========== 详情页三栏布局 ========== */
+.x-layout {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.left-rail,
+.right-rail {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 1rem 0.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main-feed {
+  flex: 1;
+  max-width: 720px;          /* 关键：限制中间宽度 */
+  margin: 0 auto;            /* 居中 */
+  padding: 0 1.2rem 3rem;
+  min-width: 0;
+}
+
+/* 详情内容进一步收缩一点 */
+.detail-article {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 2rem;
+  line-height: 1.75;
+}
+
+.detail-summary,
+.detail-content {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.detail-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+/* 移动端自适应 */
+@media (max-width: 960px) {
+  .left-rail,
+  .right-rail {
+    display: none;
+  }
+  .main-feed {
+    max-width: 100%;
+    padding: 0 1rem 2rem;
+  }
+  .detail-article {
+    max-width: 100%;
+  }
+}
